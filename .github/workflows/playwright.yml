@@ -23,12 +23,12 @@ on:
       test_tag:
         description: Choisis les tests à lancer
         required: true
-        default: '@account'
+        default: '@signup'
         type: choice
         options:
-          - '@account'
           - '@signup'
           - '@login'
+          - '@account'
           - 'ALL'
 
 jobs:
