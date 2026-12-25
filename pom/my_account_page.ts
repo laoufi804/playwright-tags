@@ -11,6 +11,6 @@ export class MyAccountPage {
   constructor(page: Page) {
     this.header = new Header(page);
     this.footer = new Footer(page);
-    this.yourAccountTitle = page.getByText('Your account', { exact: true });
+    this.yourAccountTitle = page.getByText('Account Details and Order History', { exact: false });
   }
 }
