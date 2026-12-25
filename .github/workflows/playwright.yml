@@ -1,16 +1,18 @@
 name: Playwright Tests
 
 on:
+  # Lancement automatique
   push:
     branches: [main, master]
 
   pull_request:
     branches: [main, master]
 
+  # Lancement manuel
   workflow_dispatch:
     inputs:
       target_environment:
-        description: Choisis l'environnement d'exécution
+        description: Choisis l'environnement
         required: true
         default: env_test
         type: choice
@@ -34,6 +36,8 @@ jobs:
     timeout-minutes: 60
     runs-on: ubuntu-latest
 
+    # Automatique : env_test
+    # Manuel : environnement sélectionné
     environment: ${{ inputs.target_environment || 'env_test' }}
 
     env:
@@ -59,11 +63,12 @@ jobs:
           TEST_TAG: ${{ inputs.test_tag }}
         run: |
           echo "Environment: $BASE_URL"
-          echo "Selected tag: $TEST_TAG"
 
-          if [ "$TEST_TAG" = "ALL" ] || [ -z "$TEST_TAG" ]; then
+          if [ -z "$TEST_TAG" ] || [ "$TEST_TAG" = "ALL" ]; then
+            echo "Running all tests"
             npx playwright test --reporter=html
           else
+            echo "Running tests with tag: $TEST_TAG"
             npx playwright test --grep "$TEST_TAG" --reporter=html
           fi
 
